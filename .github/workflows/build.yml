@@ -1,5 +1,9 @@
 name: Build STAR
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['.github/**']
 permissions:
   contents: read
 jobs:
@@ -33,3 +37,21 @@ jobs:
           name: STAR-Windows
           path: STAR-Windows.zip
           compression-level: 0
+  Bundle:
+    needs: [Android, Windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - name: Publish one ZIP in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          unzip -q STAR-Windows.zip
+          mv STAR-Android-arm64.apk 'STAR LAUNCHER.apk'
+          zip -0 STAR-LAUNCHER.zip 'STAR LAUNCHER.exe' 'STAR LAUNCHER.apk' README.md LICENSE
+          unzip -t STAR-LAUNCHER.zip
+          gh release create "v1.0.$GITHUB_RUN_NUMBER" STAR-LAUNCHER.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'STAR LAUNCHER • Windows + Android' --notes 'Один архив для Windows x64 и Android ARM64. Распакуйте и откройте EXE на компьютере или APK на телефоне. Тестовая сборка. Microsoft OAuth требует собственного зарегистрированного Client ID. Подробности в README.'
