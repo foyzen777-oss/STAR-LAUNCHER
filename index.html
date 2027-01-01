@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e18">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>STAR LAUNCHER</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="brand" data-page="home" aria-label="STAR LAUNCHER">
+<svg viewBox="0 0 52 50" width="46" height="46" aria-hidden="true"><path fill="#ffce59" d="M22 1C25 18 27 21 45 24C28 27 25 30 22 48C19 31 16 27 0 25C16 21 19 18 22 1Z"/><path fill="#fff4ba" d="M42 0L45 8L52 10L45 12L42 20L40 12L32 10L40 8Z"/><path fill="#ffae35" d="M0 25L22 24V48Q18 28 0 25Z"/></svg>
+<span>STAR<small>LAUNCHER</small></span></button>
+<nav aria-label="Разделы">
+<button data-page="home" class="active"><i data-i="home"></i>Главная</button>
+<button data-page="layout"><i data-i="pad"></i>Управление</button>
+<button data-page="devices"><i data-i="devices"></i>Устройства</button>
+</nav>
+<div class="top-tools"><button id="paint" aria-label="Оформление" title="Оформление"><i data-i="paint"></i></button><button id="profile"><span class="avatar"><i data-i="user"></i></span><b id="nickname">Войти</b><i data-i="down"></i></button></div>
+</div></header>
+<main class="wrap">
+<div id="notice" hidden>Неофициальная модификация Zalith Launcher 2 · © MovTery и участники</div>
+<section id="home">
+<div class="hero">
+<div class="eyebrow"><i data-i="box"></i> JAVA EDITION</div>
+<h1>Minecraft</h1>
+<div class="current"><span id="current">Версия 26.4</span><em></em><span id="java">Java 25</span></div>
+<div class="actions"><button id="play" class="primary"><i data-i="play"></i>Играть</button>
+<button class="square" id="settings" title="Настройки запуска" aria-label="Настройки запуска"><i data-i="settings"></i></button></div>
+</div>
+<div class="section-title"><h2>Версии игры</h2><div class="tabs" id="filters"><button id="all" class="active">Все</button><button id="favorites"><i data-i="star"></i>Избранное</button></div></div>
+<div id="versions"></div><div hidden id="empty">Нажми на звезду рядом с версией, чтобы добавить её сюда.</div>
+</section>
+<section id="layout" hidden>
+<div class="heading"><h2>Расположение кнопок</h2><p>Перетаскивай кнопки по экрану. Настройки сохраняются автоматически.</p></div>
+<div class="editor-tools">
+<label for="size">Размер <b id="amount"></b></label><input id="size" min="9" max="18" type="range">
+<button id="mirror"><i data-i="mirror"></i>Отразить</button>
+<button id="reset"><i data-i="undo"></i>Сбросить</button>
+</div>
+<div id="board" aria-label="Редактор кнопок"><span class="aim"></span></div>
+<div class="bottom"><p id="layoutInfo"></p><button class="primary" id="send"><i data-i="send"></i><span>Передать на телефон</span></button></div>
+</section>
+<section id="devices" hidden>
+<div class="heading"><h2>Устройства</h2><p>Один профиль STAR для ПК и телефона. Вместе с ним переносятся версия игры и раскладка.</p></div>
+<div class="columns">
+<div class="panel">
+<span class="icon-tile"><i data-i="devices"></i></span>
+<h3 id="shareTitle">Связать с телефоном</h3>
+<p id="shareHelp"></p>
+<div id="windows">
+<label for="address">Адрес ПК</label><select id="address"></select>
+<div id="codeBox" hidden><label>Код подключения</label><output id="code"></output></div>
+<button class="primary wide" id="share">Включить синхронизацию</button>
+</div>
+<div id="android" hidden>
+<form id="connection"><label for="ip">Адрес ПК</label><input id="ip" inputmode="decimal" placeholder="192.168.1.24" required>
+<label for="pin">Код с экрана ПК</label><input id="pin" autocomplete="off" placeholder="5 групп по 4 символа" maxlength="28" required>
+<button class="primary wide">Подключить ПК</button></form>
+<div id="linked" hidden><output id="pcName"></output><button class="secondary wide" id="disconnect">Отключить ПК</button></div>
+</div>
+</div>
+<div class="panel"><span class="icon-tile"><i data-i="user"></i></span><h3 id="accountTitle">Профиль STAR</h3>
+<p id="accountText"></p><button class="secondary wide" id="manage">Войти в профиль</button>
+<div class="divider"></div>
+<h4>Что синхронизируется</h4>
+<p>Оба устройства могут оставаться в профиле. Миры, моды и вход Microsoft хранятся отдельно. На телефоне модуль запуска Java уже встроен.</p>
+</div>
+</div>
+</section>
+<footer><button id="statusButton"><span class="led"></span><span id="engineStatus">Проверка запуска…</span><i data-i="right"></i></button><span>STAR LAUNCHER <b>1.0</b></span></footer>
+</main>
+<dialog id="modal">
+<button id="close" class="square" aria-label="Закрыть"><i data-i="close"></i></button>
+<section id="auth" hidden>
+<h2 id="authTitle">Профиль STAR</h2>
+<p id="authHint"></p>
+<div id="authForm">
+<div class="tabs" id="mode"><button id="login" class="active">Вход</button><button id="register">Регистрация</button></div>
+<form id="credentials">
+<label for="name">Ник</label><input id="name" autocomplete="username" required minlength="3" maxlength="20" placeholder="Твой ник">
+<label for="password">Пароль</label><div class="password"><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="От 8 символов"><button type="button" aria-label="Показать пароль" id="eye"><i data-i="eye"></i></button></div>
+<button class="primary wide" id="submit">Войти</button>
+</form>
+</div>
+<button id="toDevices" class="secondary wide">Мои устройства</button>
+<button id="logout" class="secondary wide" hidden>Выйти на этом устройстве</button>
+</section>
+<section id="options" hidden><h2 id="launchTitle">Запуск игры</h2>
+<p id="launchHint"></p>
+<button class="primary wide" id="launchAction"></button>
+<button class="secondary wide" id="engineAction"></button>
+<button class="secondary wide" id="importButtons">Передать раскладку</button>
+</section>
+<section id="appearance" hidden><h2>Оформление</h2>
+<p>Тема и фон сохраняются на этом устройстве.</p>
+<div class="themes">
+<button data-theme="sky"><span></span>Звёздная</button>
+<button data-theme="white"><span></span>Бело-чёрная</button>
+<button data-theme="orange"><span></span>Чёрно-оранжевая</button>
+</div>
+<button class="primary wide" id="photo"><i data-i="picture"></i>Выбрать свой фон</button>
+<input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp">
+<button class="secondary wide" id="clear" hidden>Вернуть исходный фон</button></section>
+<div id="error" role="alert" hidden></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
