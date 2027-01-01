@@ -1,0 +1,35 @@
+name: Build STAR
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  Android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash android.sh
+        env:
+          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: STAR-Android-arm64
+          path: STAR-Android-arm64.apk
+          compression-level: 0
+  Windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: ./windows.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: STAR-Windows
+          path: STAR-Windows.zip
+          compression-level: 0
