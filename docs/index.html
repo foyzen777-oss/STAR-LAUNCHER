@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Скачать STAR LAUNCHER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#242c51,transparent 70%),#0c0e18;color:#fafafa;font:16px/1.5 system-ui,sans-serif;padding:16px}main{width:min(100%,490px);background:#151928;border:1px solid #353952;border-radius:26px;padding:clamp(20px,5vw,36px)}header{color:#ffd05c;font-weight:900;letter-spacing:2px;display:flex;align-items:center;gap:14px}img{border-radius:12px}h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:30px 0 14px}p,small{color:#bec6dd}section{display:flex;flex-direction:column;gap:12px;margin:24px 0}a{color:#ffd05c}section a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:#242a40;border-radius:14px;min-height:64px;color:white;font-weight:700;padding:14px 18px;gap:10px}span{font-size:13px;font-weight:500;white-space:nowrap}a.primary{background:#ffcf5c;color:#161827;order:-1}section a:hover{filter:brightness(1.12)}footer{margin-top:22px;font-size:14px}
+</style>
+<main><header><img src="https://raw.githubusercontent.com/foyzen777-oss/STAR-LAUNCHER/v1.0.3/icon.png" width="48" height="48" alt="">STAR LAUNCHER</header>
+<h1 id="title">Выбери устройство</h1><p id="status">Скачай приложение сразу, без архива. Поддерживаются Windows x64 и Android ARM64.</p>
+<section><a id="win" href="https://github.com/foyzen777-oss/STAR-LAUNCHER/releases/download/v1.0.3/STAR-LAUNCHER.exe">Скачать для Windows <span>EXE · 1,9 МБ</span></a><a id="phone" href="https://github.com/foyzen777-oss/STAR-LAUNCHER/releases/download/v1.0.3/STAR-LAUNCHER.apk">Скачать для Android <span>APK · 211 МБ</span></a></section>
+<small>Тестовая версия · 20 версий игры и 3D-редактор скинов. Для запуска Minecraft нужен настроенный вход Microsoft. В этой сборке он ещё не настроен.</small>
+<footer><a href="https://github.com/foyzen777-oss/STAR-LAUNCHER/releases/tag/v1.0.3">Открыть выпуск на GitHub</a></footer></main>
+<script>
+const android=/Android/i.test(navigator.userAgent);
+if(android || /Windows NT/i.test(navigator.userAgent)){
+ const link=document.getElementById(android?'phone':'win');
+ link.className='primary';
+ document.getElementById('title').textContent='Загрузка для '+(android?'Android':'Windows');
+ document.getElementById('status').textContent='Если загрузка не началась, нажми кнопку ниже. Затем открой скачанный файл.';
+ location.assign(link.href);
+}
+</script></html>
