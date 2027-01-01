@@ -1,0 +1,24 @@
+name: Publish standalone APK for v1.0.3
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract and verify the original Android application
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          if gh release view v1.0.3 --json assets --jq '.assets[].name' | grep -Fxq 'STAR-LAUNCHER.apk'; then exit 0; fi
+          gh release download v1.0.3 -p STAR-LAUNCHER.zip
+          echo '0da9aab7907cc95e7d09fcd3729a100057f8db7a34dff579f44f21132a675d0b  STAR-LAUNCHER.zip' | sha256sum -c -
+          unzip -p STAR-LAUNCHER.zip 'STAR LAUNCHER.apk' > STAR-LAUNCHER.apk
+          echo 'b04ac9ae45e8a5f8fd6dd27da6b0328051dbfa121ceabbf1013c691e958b912d  STAR-LAUNCHER.apk' | sha256sum -c -
+          gh release upload v1.0.3 STAR-LAUNCHER.apk
