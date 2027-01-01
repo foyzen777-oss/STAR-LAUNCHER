@@ -41,7 +41,6 @@ public final class Phone extends Activity {
         cfg.setDomStorageEnabled(true);
         cfg.setAllowFileAccess(false);
         cfg.setAllowContentAccess(false);
-        cfg.setBlockNetworkLoads(true);
         web.addJavascriptInterface(new Bridge(),"StarAndroid");
         web.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> callback,FileChooserParams params){

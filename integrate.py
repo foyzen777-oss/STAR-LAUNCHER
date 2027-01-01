@@ -56,3 +56,9 @@ text=text.replace('applicationIdSuffix = ".v2"','').replace('applicationIdSuffix
 text=text.replace('signingConfig = signingConfigs.getByName("debugBuild")','signingConfig = signingConfigs.getByName("debug")')
 gradle.write_text(text,encoding='utf-8')
 print("Integrated STAR LAUNCHER into",engine)
+
+# The Android package targets arm64, so compile Rust for the same ABI.
+pet = Path(sys.argv[1]) / 'PetLib/build.gradle.kts'
+rust = pet.read_text(encoding='utf-8')
+rust = re.sub(r'val rustAbis = mapOf\(.*?\n\)', 'val rustAbis = mapOf("arm64-v8a" to "aarch64-linux-android")', rust, flags=re.DOTALL)
+pet.write_text(rust,encoding='utf-8')

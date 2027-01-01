@@ -17,58 +17,12 @@ public final class Desktop {
     static final int SYNC=39742;
     static final String ORIGIN="http://127.0.0.1:"+PORT;
     static final Path HOME=Path.of(System.getProperty("star.home",System.getenv("LOCALAPPDATA")+"/StarLauncher"));
-    static final Path PRISM=Path.of(System.getProperty("star.prism",System.getenv("APPDATA")+"/PrismLauncher"));
     static final Map<String,String> ASSETS=Map.of("index.html","text/html; charset=utf-8","style.css","text/css","app.js","text/javascript","sky.png","image/png","icon.png","image/png");
     static final ExecutorService pool=Executors.newFixedThreadPool(8);
     static volatile long last=System.currentTimeMillis();
     static Profiles profiles;
     static HttpsServer remote;
     static JSONObject sharing=new JSONObject();
-    static Path prismExe(){
-        String override=System.getProperty("star.exe");
-        if(override!=null)return Path.of(override);
-        for(String base:List.of(System.getenv("LOCALAPPDATA")+"/Programs",System.getenv("ProgramFiles")+"",System.getenv("ProgramFiles(x86)")+"")){
-            for(String folder:List.of("PrismLauncher","Prism Launcher")){
-                Path exe=Path.of(base,folder,"prismlauncher.exe");
-                if(Files.isRegularFile(exe))return exe;
-            }
-        }
-        return null;
-    }
-    static Path instances()throws Exception{
-        Path cfg=PRISM.resolve("prismlauncher.cfg");
-        if(Files.exists(cfg))for(String line:Files.readAllLines(cfg)){
-            if(line.startsWith("InstanceDir=")){
-                String val=line.substring(12).trim().replace("\\\\","\\");
-                if(!val.isBlank())return PRISM.resolve(val).normalize();
-            }
-        }
-        return PRISM.resolve("instances");
-    }
-    static synchronized String instance(String version)throws Exception{
-        String id="STAR-"+Packs.version(version);
-        Path dir=instances().resolve(id);
-        if(Files.exists(dir)){
-            Profiles.ensure(Files.isRegularFile(dir.resolve(".star-instance"))&&Files.isRegularFile(dir.resolve("mmc-pack.json"))&&Files.isRegularFile(dir.resolve("instance.cfg")),
-                "Имя "+id+" занято. Переименуй эту папку в Prism.");
-            return id;
-        }
-        Files.createDirectories(dir.getParent());
-        Path tmp=Files.createTempDirectory(dir.getParent(),".prepare-star-");
-        Files.writeString(tmp.resolve("instance.cfg"),"InstanceType=OneSix\nname=STAR "+version+"\niconKey=default\n");
-        Files.writeString(tmp.resolve("mmc-pack.json"),Packs.prism(version).toString(2));
-        Files.writeString(tmp.resolve(".star-instance"),version);
-        Files.createDirectories(tmp.resolve(".minecraft"));
-        Files.move(tmp,dir);
-        return id;
-    }
-    static void startPrism(String... args)throws IOException{
-        Path exe=prismExe();
-        Profiles.ensure(exe!=null,"Установи Prism Launcher в стандартную папку.");
-        List<String> cmd=new ArrayList<>(List.of(exe.toString()));
-        cmd.addAll(Arrays.asList(args));
-        new ProcessBuilder(cmd).directory(exe.getParent().toFile()).start();
-    }
     static List<String> addresses()throws Exception{
         List<String> list=new ArrayList<>();
         for(NetworkInterface ni:Collections.list(NetworkInterface.getNetworkInterfaces())){
@@ -111,8 +65,9 @@ public final class Desktop {
     }
     static synchronized JSONObject info()throws Exception{
         JSONArray ready=new JSONArray();
-        for(String v:Profiles.VERSIONS)if(Files.isRegularFile(instances().resolve("STAR-"+v).resolve(".star-instance")))ready.put(v);
-        return new JSONObject().put("platform","windows").put("engine",prismExe()!=null)
+        for(String v:Profiles.VERSIONS)if(Files.isRegularFile(Game.folder(v).resolve(".installed")))ready.put(v);
+        return Microsoft.info().put("platform","windows").put("engine",true)
+            .put("working",Game.working).put("status",Game.status)
             .put("addresses",new JSONArray(addresses())).put("share",sharing).put("ready",ready);
     }
     static JSONObject api(JSONObject req,String client,boolean local)throws Exception{
@@ -121,13 +76,11 @@ public final class Desktop {
             case "info":return info();
             case "heartbeat":return new JSONObject();
             case "share":share(req.getString("host"));return info();
-            case "play": {
-                Profiles.ensure(prismExe()!=null,"Установи Prism Launcher.");
-                String id=instance(req.getString("version"));
-                startPrism("--launch",id);return info();
-            }
-            case "engine":startPrism();return info();
-            case "download":java.awt.Desktop.getDesktop().browse(URI.create("https://prismlauncher.org/download/windows/"));return info();
+            case "play":case "install":Game.start(req.getString("version"),"play".equals(action));return info();
+            case "ms":return Microsoft.begin(req.getString("client"));
+            case "msout":Microsoft.out();return info();
+            case "msopen":java.awt.Desktop.getDesktop().browse(URI.create("https://www.microsoft.com/link"));return info();
+            case "folder":java.awt.Desktop.getDesktop().open(Files.createDirectories(Game.folder(req.getString("version"))).toFile());return info();
         }
         return profiles.call(req,client,local);
     }
@@ -163,7 +116,7 @@ public final class Desktop {
             }catch(IllegalArgumentException ex){result=Profiles.error(ex.getMessage());}
             catch(Exception e){
                 if(local)System.err.println(e.getClass().getName()+": "+e.getMessage());
-                result=Profiles.error(local?"Не удалось выполнить действие. Проверь доступ к папкам, сети и Prism.":"Не удалось выполнить запрос.");
+                result=Profiles.error(local?"Не удалось выполнить действие. Проверь подключение и доступ к папкам.":"Не удалось выполнить запрос.");
             }
             respond(x,200,"application/json; charset=utf-8",result.toString().getBytes(UTF_8));
         }
@@ -187,7 +140,7 @@ public final class Desktop {
             http.createContext("/",x->handle(x,true)); http.setExecutor(pool);http.start();
             open();
             if(!Boolean.getBoolean("star.test")){
-                while(System.currentTimeMillis()-last<180000)Thread.sleep(15000);
+                while(Game.working||System.currentTimeMillis()-last<180000)Thread.sleep(15000);
                 System.exit(0);
             }
         }catch(Exception e){

@@ -173,3 +173,5 @@ body[data-color=white] #error{color:#9e2500}
 body[data-color=white] #toast{color:white;background:#202020}
 body.custom #board{background:linear-gradient(#1115,#1119),var(--image) center/cover}
 @media(max-width:610px){.top-tools{gap:4px}#nickname{max-width:9ch}.custom .hero:before{background-position:center}body:not([data-color=sky]):not(.custom) .hero:before{background-position:84% center}}
+
+#progress{padding:14px 18px;margin-top:14px;background:var(--card);border-radius:14px;color:var(--gold);overflow-wrap:anywhere}#msCode{margin-top:16px;text-align:center}#client{font-size:13px}#msBox p{font-size:13px}

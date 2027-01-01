@@ -6,7 +6,7 @@ import org.json.*;
 public final class SelfTest {
     public static void main(String[] args)throws Exception{
         Path root=Path.of(args[0]);
-        System.setProperty("star.prism",root.resolve("prism").toString());
+        System.setProperty("star.home",root.resolve("temp").toString());
         var db=new Profiles(root);
         JSONArray positions=new JSONArray();
         for(int i=0;i<13;i++)positions.put(new JSONArray().put(i*10).put(50));
@@ -28,16 +28,23 @@ public final class SelfTest {
         db.call(request.put("action","logout"),"phone",false);
         assert db.call(request.put("action","load"),"phone",false).has("error");
         assert db.call(request.put("token",pc.getString("token")),"pc",true).getInt("sessions")==1;
+        if(Boolean.getBoolean("star.liveMetadata")){
+            for(String v:Profiles.VERSIONS){
+                var manifest=Game.manifest(v);
+                assert manifest.getJSONObject("javaVersion").getInt("majorVersion")==(v.startsWith("26")?25:v.equals("1.16.5")?8:21);
+                assert manifest.getString("mainClass").equals("net.minecraft.client.main.Main");
+                System.out.println("Verified Mojang metadata for "+v);
+            }
+        }
         for(String v:Profiles.VERSIONS){
-            Path instance=Desktop.instances().resolve(Desktop.instance(v));
-            assert Desktop.instance(v).equals("STAR-"+v);
-            assert new JSONObject(Files.readString(instance.resolve("mmc-pack.json"))).getJSONArray("components").getJSONObject(0).getString("version").equals(v);
+            assert Game.catalog().getJSONObject(v).getString("sha1").length()==40;
+            assert Game.folder(v).getFileName().toString().equals(v);
             try(var in=new ZipInputStream(new ByteArrayInputStream(Packs.androidPack(v)))){
                 assert in.getNextEntry().getName().equals("modrinth.index.json");
                 assert new JSONObject(new String(in.readAllBytes())).getJSONObject("dependencies").getString("minecraft").equals(v);
             }
         }
         assert Packs.controls(prefs).getJSONArray("layers").getJSONObject(0).getJSONArray("normalButtons").length()==13;
-        System.out.println("OK: 2 sessions, settings, 8 Prism profiles, 8 Android packs, 13 controls");
+        System.out.println("OK: 2 sessions, settings, 8 manifests, 8 Android packs, 13 controls");
     }
 }

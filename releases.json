@@ -1,0 +1,46 @@
+{
+  "26.4": {
+    "url": "https://piston-meta.mojang.com/v1/packages/f0190f5f04fb8e549dbb7daff8a58763d07aba77/26.4.json",
+    "sha1": "f0190f5f04fb8e549dbb7daff8a58763d07aba77"
+  },
+  "26.3": {
+    "url": "https://piston-meta.mojang.com/v1/packages/bf32ea63c2916b974ab4eaa7af9b7b5a333b6448/26.3.json",
+    "sha1": "bf32ea63c2916b974ab4eaa7af9b7b5a333b6448"
+  },
+  "26.2": {
+    "url": "https://piston-meta.mojang.com/v1/packages/0bbb47da5ac1ca531f54c4c0152f80571068fab2/26.2.json",
+    "sha1": "0bbb47da5ac1ca531f54c4c0152f80571068fab2"
+  },
+  "26.1": {
+    "url": "https://piston-meta.mojang.com/v1/packages/3dd6e2a5e2bda4005153690ae8007ba65ea59f5e/26.1.json",
+    "sha1": "3dd6e2a5e2bda4005153690ae8007ba65ea59f5e"
+  },
+  "1.21.11": {
+    "url": "https://piston-meta.mojang.com/v1/packages/bda29aadf2d68522df61f4d69bd74fe17c32b354/1.21.11.json",
+    "sha1": "bda29aadf2d68522df61f4d69bd74fe17c32b354"
+  },
+  "1.21.4": {
+    "url": "https://piston-meta.mojang.com/v1/packages/6b88792cda317a9938d4ada0245ed9f114b795e0/1.21.4.json",
+    "sha1": "6b88792cda317a9938d4ada0245ed9f114b795e0"
+  },
+  "1.21.1": {
+    "url": "https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json",
+    "sha1": "46a0d7e24a0c94496e0390bbe6e6c416d1ee16be"
+  },
+  "1.16.5": {
+    "url": "https://piston-meta.mojang.com/v1/packages/fba9f7833e858a1257d810d21a3a9e3c967f9077/1.16.5.json",
+    "sha1": "fba9f7833e858a1257d810d21a3a9e3c967f9077"
+  },
+  "java8": {
+    "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_windows_hotspot_8u514b01.zip",
+    "sha256": "24c1162da5716dc261a57544a9a97ab302f5b3bd425ebea68769a39a29af3efe"
+  },
+  "java21": {
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+    "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+  },
+  "java25": {
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_windows_hotspot_25.0.5.1_2.zip",
+    "sha256": "3260a1b9899f30ac80d737daafc053042c525249f52d066101fbf81d78d73f25"
+  }
+}

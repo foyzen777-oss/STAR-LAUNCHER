@@ -32,6 +32,7 @@
 <div class="actions"><button id="play" class="primary"><i data-i="play"></i>Играть</button>
 <button class="square" id="settings" title="Настройки запуска" aria-label="Настройки запуска"><i data-i="settings"></i></button></div>
 </div>
+<div id="progress" role="status" hidden></div>
 <div class="section-title"><h2>Версии игры</h2><div class="tabs" id="filters"><button id="all" class="active">Все</button><button id="favorites"><i data-i="star"></i>Избранное</button></div></div>
 <div id="versions"></div><div hidden id="empty">Нажми на звезду рядом с версией, чтобы добавить её сюда.</div>
 </section>
@@ -94,6 +95,13 @@
 <p id="launchHint"></p>
 <button class="primary wide" id="launchAction"></button>
 <button class="secondary wide" id="engineAction"></button>
+<button class="secondary wide" id="install">Скачать файлы игры</button>
+<div id="msBox" hidden><label for="client">Client ID приложения Microsoft</label>
+<input id="client" placeholder="UUID зарегистрированного приложения" autocomplete="off">
+<p>Для входа нужен одобренный Minecraft идентификатор приложения STAR. Вводи пароль Microsoft только на сайте Microsoft.</p>
+<button id="ms" class="secondary wide">Получить код Microsoft</button>
+<output id="msCode" hidden></output><button class="secondary wide" id="msopen" hidden>Открыть microsoft.com/link</button><p id="msStatus"></p></div>
+<button class="secondary wide" id="msout" hidden>Выйти из Minecraft</button>
 <button class="secondary wide" id="importButtons">Передать раскладку</button>
 </section>
 <section id="appearance" hidden><h2>Оформление</h2>

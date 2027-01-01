@@ -112,7 +112,7 @@ function draw(){
   if(filter&&!on)continue;
   const item=document.createElement('div');
   item.className='version'+(selected?' chosen':'');
-  item.innerHTML='<button class="choose" aria-pressed="'+selected+'">'+cubes[i]+'<span><b>'+v+'</b><small>'+(selected?'Выбрано':meta.ready.includes(v)?'Профиль готов':'Релиз')+'</small></span></button><button class="fav '+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из избранного ':'В избранное ')+v+'"><i>'+icon('star')+'</i></button>';
+  item.innerHTML='<button class="choose" aria-pressed="'+selected+'">'+cubes[i]+'<span><b>'+v+'</b><small>'+(selected?'Выбрано':meta.ready.includes(v)?'Установлено':'Релиз')+'</small></span></button><button class="fav '+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из избранного ':'В избранное ')+v+'"><i>'+icon('star')+'</i></button>';
   item.firstChild.onclick=()=>{prefs.version=v;changed();draw()};
   item.lastChild.onclick=()=>{write('favorites',on?fav.filter(x=>x!==v):[...fav,v]);draw()};
   $('versions').append(item);
@@ -121,7 +121,7 @@ function draw(){
  $('nickname').textContent=account?.name||'Войти';
  $('profile').classList.toggle('signed',!!account);
  $('statusButton').classList.toggle('ok',meta.engine);
- $('engineStatus').textContent=phone?'Java встроена':meta.engine?'Prism Launcher найден':'Установить Prism Launcher';
+ $('engineStatus').textContent=phone?'Java встроена':meta.user?'Minecraft · '+meta.user:'Войти в Minecraft';
  $('layoutInfo').textContent=phone?'В игровом меню подтверди импорт и выбери раскладку STAR. Для точной настройки поверни телефон.':'Эта раскладка для экрана телефона. На ПК используй клавиатуру и мышь.';
  $('send').lastChild.textContent=phone?'Применить в игре':'Связать с телефоном';
  deviceText();
@@ -266,23 +266,32 @@ listen('logout',async()=>{
 });
 function options(){
  $('launchTitle').textContent='Minecraft '+prefs.version;
- $('launchHint').textContent=phone?'Java встроена. Для первого запуска подтверди установку выбранной версии в игровом меню. Если версия уже есть, открой её там.':
- meta.engine?'Prism загрузит файлы игры для этой версии. При первом запуске заверши настройку Prism и войди через Microsoft. Каждая версия хранит миры отдельно.':'Для запуска на ПК установи Prism Launcher в стандартную папку, затем вернись в STAR.';
- $('launchAction').textContent=phone?'Установить '+prefs.version:meta.engine?'Играть':'Скачать Prism Launcher';
- $('engineAction').textContent=phone?'Открыть игровое меню':'Открыть Prism Launcher';
- $('engineAction').hidden=!meta.engine;$('importButtons').hidden=!phone;show('options');
+ $('launchHint').textContent=phone?'Java встроена. Вход Microsoft требует Client ID разработчика при сборке APK. Для первого запуска подтверди установку выбранной версии в игровом меню. Если версия уже есть, открой её там.':
+ meta.user?'Игрок '+meta.user+'. STAR проверит игровые файлы и запустит выбранную версию.':'Для игры нужен вход в Microsoft с лицензией Java Edition. В этой сборке для Microsoft нужен Client ID разработчика. Файлы игры можно скачать заранее.';
+ $('launchAction').textContent=phone?'Установить '+prefs.version:meta.user?'Играть':'Войти через Microsoft';
+ $('engineAction').textContent=phone?'Открыть игровое меню':'Папка этой версии';
+ $('install').hidden=phone;$('msBox').hidden=true;$('msout').hidden=phone||!meta.user;
+ $('importButtons').hidden=!phone;show('options');
 }
-async function launch(){
+async function launch(action='play'){
  $('play').disabled=true;
- try{
-  meta=await api('play',{version:prefs.version,prefs});draw();
-  $('modal').close();if(!phone)toast('Версия '+prefs.version+' передана в Prism Launcher.');
- }finally{$('play').disabled=false}
+ try{meta=await api(action,{version:prefs.version,prefs});draw();$('modal').close();if(!phone)progress()}
+ finally{$('play').disabled=!!meta.working}
 }
-listen('play',async()=>{if(phone||!meta.engine)options();else await launch()});
+function progress(){
+ $('progress').hidden=!meta.status;$('progress').textContent=meta.status||'';$('play').disabled=!!meta.working;
+ $('msStatus').textContent=meta.authStatus||'';$('ms').disabled=!!meta.pending;
+ if(!meta.pending){$('msCode').hidden=true;$('msopen').hidden=true}
+}
+listen('play',async()=>{if(phone||!meta.user)options();else await launch()});
 listen('settings',options);listen('statusButton',options);
-listen('launchAction',async()=>{if(!meta.engine)await api('download');else await launch()});
-listen('engineAction',async()=>{await api('engine');$('modal').close()});
+listen('launchAction',async()=>{if(!phone&&!meta.user){$('msBox').hidden=false;$('client').value=read('client','');$('client').focus()}else await launch()});
+listen('install',()=>launch('install'));
+listen('ms',async()=>{const client=$('client').value.trim();if(!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(client))throw Error('Проверь Client ID.');
+ const reply=await api('ms',{client});write('client',client);$('msCode').hidden=false;$('msCode').textContent=reply.code;$('msopen').hidden=false;meta.pending=true;progress()});
+listen('msopen',()=>api('msopen'));
+listen('msout',async()=>{meta=await api('msout');draw();options()});
+listen('engineAction',async()=>{await api(phone?'engine':'folder',{version:prefs.version});$('modal').close()});
 listen('importButtons',async()=>{await api('controls',{prefs});$('modal').close()});
 function appearance(){
  const theme=read('theme','sky'),bg=read('image','');
@@ -314,7 +323,10 @@ async function boot(){
  appearance();$('notice').hidden=!phone;
  meta=await api('info');loadLocal();await refresh();sync();
  setInterval(()=>{if(!document.hidden)sync()},8500);
- if(!phone)setInterval(()=>api('heartbeat').catch(()=>{}),30000);
+ if(!phone){progress();setInterval(async()=>{try{
+  const was=meta.working,old=meta.user;meta=await api('info');progress();
+  if((was&&!meta.working)||old!==meta.user){draw();if(old!==meta.user&&$('modal').open&&!$('options').hidden)options()}
+ }catch{}},1600)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh().catch(report);sync()}});
 }
 boot().catch(report);

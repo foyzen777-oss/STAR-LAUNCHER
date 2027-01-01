@@ -22,11 +22,6 @@ final class Packs {
         }
         return bytes.toByteArray();
     }
-    static JSONObject prism(String v)throws Exception{
-        JSONArray items=new JSONArray();
-        items.put(new JSONObject().put("uid","net.minecraft").put("version",version(v)).put("important",true));
-        return new JSONObject().put("formatVersion",1).put("components",items);
-    }
     static final String[] KEYS={"KEY_W","KEY_A","KEY_S","KEY_D","KEY_LEFT_SHIFT","KEY_SPACE","MOUSE_BUTTON_LEFT",
         "MOUSE_BUTTON_RIGHT","KEY_E","KEY_ESCAPE","KEY_LEFT_CONTROL","KEY_T","KEY_F5"};
     static final String[] TEXT={"W","A","S","D","Shift","↑","ЛКМ","ПКМ","E","Esc","Ctrl","T","F5"};
