@@ -17,7 +17,7 @@ public final class Desktop {
     static final int SYNC=39742;
     static final String ORIGIN="http://127.0.0.1:"+PORT;
     static final Path HOME=Path.of(System.getProperty("star.home",System.getenv("LOCALAPPDATA")+"/StarLauncher"));
-    static final Map<String,String> ASSETS=Map.of("index.html","text/html; charset=utf-8","style.css","text/css","app.js","text/javascript","sky.png","image/png","icon.png","image/png");
+    static final Map<String,String> ASSETS=Map.of("index.html","text/html; charset=utf-8","style.css","text/css","app.js","text/javascript","studio.js","text/javascript","sky.png","image/png","icon.png","image/png");
     static final ExecutorService pool=Executors.newFixedThreadPool(8);
     static volatile long last=System.currentTimeMillis();
     static Profiles profiles;
@@ -107,8 +107,8 @@ public final class Desktop {
             }
             if(!path.equals("/api")||!"POST".equals(x.getRequestMethod())||!"1".equals(x.getRequestHeaders().getFirst("X-Star"))||
                 (local&&!ORIGIN.equals(origin))){x.sendResponseHeaders(403,-1);return;}
-            byte[] data=x.getRequestBody().readNBytes(16385);
-            if(data.length>16384){x.sendResponseHeaders(413,-1);return;}
+            byte[] data=x.getRequestBody().readNBytes(65537);
+            if(data.length>65536){x.sendResponseHeaders(413,-1);return;}
             if(local)last=System.currentTimeMillis();
             JSONObject result;
             try{

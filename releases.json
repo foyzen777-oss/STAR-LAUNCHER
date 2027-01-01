@@ -1,39 +1,111 @@
 {
-  "26.4": {
-    "url": "https://piston-meta.mojang.com/v1/packages/f0190f5f04fb8e549dbb7daff8a58763d07aba77/26.4.json",
-    "sha1": "f0190f5f04fb8e549dbb7daff8a58763d07aba77"
+  "26.4.1": {
+    "url": "https://piston-meta.mojang.com/v1/packages/9e644161ef390571bf01f72f722d6a428aedbbfd/26.4.1.json",
+    "sha1": "9e644161ef390571bf01f72f722d6a428aedbbfd",
+    "major": 25
   },
   "26.3": {
     "url": "https://piston-meta.mojang.com/v1/packages/bf32ea63c2916b974ab4eaa7af9b7b5a333b6448/26.3.json",
-    "sha1": "bf32ea63c2916b974ab4eaa7af9b7b5a333b6448"
+    "sha1": "bf32ea63c2916b974ab4eaa7af9b7b5a333b6448",
+    "major": 25
   },
   "26.2": {
     "url": "https://piston-meta.mojang.com/v1/packages/0bbb47da5ac1ca531f54c4c0152f80571068fab2/26.2.json",
-    "sha1": "0bbb47da5ac1ca531f54c4c0152f80571068fab2"
+    "sha1": "0bbb47da5ac1ca531f54c4c0152f80571068fab2",
+    "major": 25
   },
   "26.1": {
     "url": "https://piston-meta.mojang.com/v1/packages/3dd6e2a5e2bda4005153690ae8007ba65ea59f5e/26.1.json",
-    "sha1": "3dd6e2a5e2bda4005153690ae8007ba65ea59f5e"
+    "sha1": "3dd6e2a5e2bda4005153690ae8007ba65ea59f5e",
+    "major": 25
   },
   "1.21.11": {
     "url": "https://piston-meta.mojang.com/v1/packages/bda29aadf2d68522df61f4d69bd74fe17c32b354/1.21.11.json",
-    "sha1": "bda29aadf2d68522df61f4d69bd74fe17c32b354"
+    "sha1": "bda29aadf2d68522df61f4d69bd74fe17c32b354",
+    "major": 21
+  },
+  "1.21.8": {
+    "url": "https://piston-meta.mojang.com/v1/packages/f66bfcd08d0935fa057515172329eea519146b3b/1.21.8.json",
+    "sha1": "f66bfcd08d0935fa057515172329eea519146b3b",
+    "major": 21
+  },
+  "1.21.5": {
+    "url": "https://piston-meta.mojang.com/v1/packages/2bbaa747a2917aa58a9a596b7ee76ce40f2871a4/1.21.5.json",
+    "sha1": "2bbaa747a2917aa58a9a596b7ee76ce40f2871a4",
+    "major": 21
   },
   "1.21.4": {
     "url": "https://piston-meta.mojang.com/v1/packages/6b88792cda317a9938d4ada0245ed9f114b795e0/1.21.4.json",
-    "sha1": "6b88792cda317a9938d4ada0245ed9f114b795e0"
+    "sha1": "6b88792cda317a9938d4ada0245ed9f114b795e0",
+    "major": 21
   },
   "1.21.1": {
     "url": "https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json",
-    "sha1": "46a0d7e24a0c94496e0390bbe6e6c416d1ee16be"
+    "sha1": "46a0d7e24a0c94496e0390bbe6e6c416d1ee16be",
+    "major": 21
+  },
+  "1.20.6": {
+    "url": "https://piston-meta.mojang.com/v1/packages/42074ad1561db6a5da38356e63deef862ce055b5/1.20.6.json",
+    "sha1": "42074ad1561db6a5da38356e63deef862ce055b5",
+    "major": 21
+  },
+  "1.20.4": {
+    "url": "https://piston-meta.mojang.com/v1/packages/34e9df1462c692b9261a767af5d58e76b732808a/1.20.4.json",
+    "sha1": "34e9df1462c692b9261a767af5d58e76b732808a",
+    "major": 17
+  },
+  "1.20.1": {
+    "url": "https://piston-meta.mojang.com/v1/packages/1b7bc59c96a8f0461b9adc15cbe7d3985b2d6004/1.20.1.json",
+    "sha1": "1b7bc59c96a8f0461b9adc15cbe7d3985b2d6004",
+    "major": 17
+  },
+  "1.19.4": {
+    "url": "https://piston-meta.mojang.com/v1/packages/0b276990dc2fe4c1af284f05ad14aa6edb6272a1/1.19.4.json",
+    "sha1": "0b276990dc2fe4c1af284f05ad14aa6edb6272a1",
+    "major": 17
+  },
+  "1.19.2": {
+    "url": "https://piston-meta.mojang.com/v1/packages/9ffd2bd611f007a11d9f1429f74b3d01bb8e84eb/1.19.2.json",
+    "sha1": "9ffd2bd611f007a11d9f1429f74b3d01bb8e84eb",
+    "major": 17
+  },
+  "1.18.2": {
+    "url": "https://piston-meta.mojang.com/v1/packages/1a561f13f2d007d968f01636e726bbb5aabbf01f/1.18.2.json",
+    "sha1": "1a561f13f2d007d968f01636e726bbb5aabbf01f",
+    "major": 17
+  },
+  "1.17.1": {
+    "url": "https://piston-meta.mojang.com/v1/packages/e0e7ab5ed6f55bbd874ef95be3c9356d67e64b57/1.17.1.json",
+    "sha1": "e0e7ab5ed6f55bbd874ef95be3c9356d67e64b57",
+    "major": 16
   },
   "1.16.5": {
     "url": "https://piston-meta.mojang.com/v1/packages/fba9f7833e858a1257d810d21a3a9e3c967f9077/1.16.5.json",
-    "sha1": "fba9f7833e858a1257d810d21a3a9e3c967f9077"
+    "sha1": "fba9f7833e858a1257d810d21a3a9e3c967f9077",
+    "major": 8
+  },
+  "1.16.1": {
+    "url": "https://piston-meta.mojang.com/v1/packages/54fa3af57d041d2771e66d390197b2c0288e697c/1.16.1.json",
+    "sha1": "54fa3af57d041d2771e66d390197b2c0288e697c",
+    "major": 8
+  },
+  "1.14.4": {
+    "url": "https://piston-meta.mojang.com/v1/packages/be146d5f66a3627ed0a87c234c4d8dde8ab35098/1.14.4.json",
+    "sha1": "be146d5f66a3627ed0a87c234c4d8dde8ab35098",
+    "major": 8
+  },
+  "1.12.2": {
+    "url": "https://piston-meta.mojang.com/v1/packages/832d95b9f40699d4961394dcf6cf549e65f15dc5/1.12.2.json",
+    "sha1": "832d95b9f40699d4961394dcf6cf549e65f15dc5",
+    "major": 8
   },
   "java8": {
     "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jre_x64_windows_hotspot_8u514b01.zip",
     "sha256": "24c1162da5716dc261a57544a9a97ab302f5b3bd425ebea68769a39a29af3efe"
+  },
+  "java17": {
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip",
+    "sha256": "739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795"
   },
   "java21": {
     "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",

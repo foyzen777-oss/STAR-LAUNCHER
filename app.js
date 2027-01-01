@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ shirt:"M8 3Q12 8 16 3L22 7 19 12 17 11V21H7V11L5 12 2 7Z",
  home:"M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z",
  devices:"M11 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2M6 21h5M9 17v4M15 10h6a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1M18 18h.01",
  pad:"M7 6h10q4 0 5 11c0 3-2 4-4 2l-3-3H9l-3 3c-2 2-4 1-4-2Q3 6 7 6ZM6 11h4m-2-2v4m7-1h.05m2.5-2h.05",
@@ -18,7 +19,8 @@ const paths={
 };
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i));
-const versions=['26.4','26.3','26.2','26.1','1.21.11','1.21.4','1.21.1','1.16.5'];
+const javaFor={"26.4.1":25,"26.3":25,"26.2":25,"26.1":25,"1.21.11":21,"1.21.8":21,"1.21.5":21,"1.21.4":21,"1.21.1":21,"1.20.6":21,"1.20.4":17,"1.20.1":17,"1.19.4":17,"1.19.2":17,"1.18.2":17,"1.17.1":17,"1.16.5":8,"1.16.1":8,"1.14.4":8,"1.12.2":8};
+const versions=Object.keys(javaFor);
 const colors=[
  ['8cda56','5d9c39','865437'],['ffb2d8','ce6097','994277'],['74f4f4','2bb5ca','26698d'],['ffd856','e1992b','ac682e'],
  ['c1a0ff','915fe4','6742ae'],['bfeaff','72b4ea','5688d2'],['79ea9c','36b979','1a8262'],['ff8d51','cf4334','85253a']
@@ -36,14 +38,14 @@ function block(n){
      if(i&&(n===0?y>1+r%3:r%6===0))c=2;
      if(i&&n&&r%7===1)c=0;
      const f=(.86+r%29/100)*(i===2?.77:1);
-     svg+='<rect x="'+2*x+'" y="'+2*y+'" width="2.06" height="2.06" fill="'+shade(colors[n][c],f)+'"/>';
+     svg+='<rect x="'+2*x+'" y="'+2*y+'" width="2.06" height="2.06" fill="'+shade(colors[n%colors.length][c],f)+'"/>';
    }
    svg+='</pattern>';
  }
  return svg+'</defs>'+['1 .56 -1 .56 16 1','1 .56 0 1 0 10','1 -.56 0 1 16 19'].map((m,i)=>'<rect width="16" height="16" transform="matrix('+m+')" fill="url(#face'+n+'_'+i+')"/>').join('')+'</svg>';
 }
 const cubes=versions.map((_,n)=>block(n));
-const defaults=()=>({version:'26.4',size:13,buttons:[[1150,5510],[370,7300],[1150,7300],[1930,7300],[1150,9250],[9050,7620],[8200,5820],[9650,5270],[9300,340],[280,340],[2650,9150],[1090,340],[1900,340]]});
+const defaults=()=>({version:'26.4.1',size:13,buttons:[[1150,5510],[370,7300],[1150,7300],[1930,7300],[1150,9250],[9050,7620],[8200,5820],[9650,5270],[9300,340],[280,340],[2650,9150],[1090,340],[1900,340]]});
 const keys=['W','A','S','D','Shift','↑','ЛКМ','ПКМ','E','Esc','Ctrl','T','F5'];
 const hints=['Вперёд','Влево','Назад','Вправо','Присесть','Прыжок','Атака','Использовать','Инвентарь','Пауза','Бег','Чат','Камера'];
 const phone=!!window.StarAndroid;
@@ -82,10 +84,11 @@ function listen(id,fn,event='click'){
 }
 function go(next){
  $('modal').close();page=next;
- for(const id of ['home','layout','devices'])$(id).hidden=id!==page;
+ for(const id of ['home','skins','layout','devices'])$(id).hidden=id!==page;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  document.body.classList.toggle('editing',page==='layout');
  if(page==='layout')drawKeys();
+ if(page==='skins')studio.open();
  if(page==='devices')refresh();
  window.scrollTo(0,0);
 }
@@ -102,9 +105,11 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal')){
  const r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close();
 }});
 function draw(){
+ if(!versions.includes(prefs.version))prefs.version=versions[0];
+ studio.profile(prefs,slot+':'+(account?.name||'guest'));
  const fav=read('favorites',[]);
  $('current').textContent='Версия '+prefs.version;
- $('java').textContent='Java '+(prefs.version.startsWith('26.')?25:prefs.version==='1.16.5'?8:21);
+ $('java').textContent='Java '+javaFor[prefs.version];
  $('versions').replaceChildren();
  $('all').classList.toggle('active',!filter);$('favorites').classList.toggle('active',filter);
  for(const [i,v] of versions.entries()){
@@ -112,8 +117,8 @@ function draw(){
   if(filter&&!on)continue;
   const item=document.createElement('div');
   item.className='version'+(selected?' chosen':'');
-  item.innerHTML='<button class="choose" aria-pressed="'+selected+'">'+cubes[i]+'<span><b>'+v+'</b><small>'+(selected?'Выбрано':meta.ready.includes(v)?'Установлено':'Релиз')+'</small></span></button><button class="fav '+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из избранного ':'В избранное ')+v+'"><i>'+icon('star')+'</i></button>';
-  item.firstChild.onclick=()=>{prefs.version=v;changed();draw()};
+  item.innerHTML='<button class="choose" aria-pressed="'+selected+'">'+cubes[i]+'<span><b>'+v+'</b><small>'+(selected?'Выбрано':meta.ready.includes(v)?'Установлено':'Java '+javaFor[v])+'</small></span></button><button class="fav '+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из избранного ':'В избранное ')+v+'"><i>'+icon('star')+'</i></button>';
+  item.firstChild.onclick=()=>{prefs.version=v;changed();draw();if(window.scrollY>120)window.scrollTo({top:0,behavior:'smooth'})};
   item.lastChild.onclick=()=>{write('favorites',on?fav.filter(x=>x!==v):[...fav,v]);draw()};
   $('versions').append(item);
  }
@@ -329,4 +334,4 @@ async function boot(){
  }catch{}},1600)}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh().catch(report);sync()}});
 }
-boot().catch(report);
+window.addEventListener('DOMContentLoaded',()=>boot().catch(report));

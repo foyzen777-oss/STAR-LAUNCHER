@@ -9,6 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<script defer src="studio.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -17,6 +18,7 @@
 <span>STAR<small>LAUNCHER</small></span></button>
 <nav aria-label="Разделы">
 <button data-page="home" class="active"><i data-i="home"></i>Главная</button>
+<button data-page="skins"><i data-i="shirt"></i>Скины</button>
 <button data-page="layout"><i data-i="pad"></i>Управление</button>
 <button data-page="devices"><i data-i="devices"></i>Устройства</button>
 </nav>
@@ -28,13 +30,44 @@
 <div class="hero">
 <div class="eyebrow"><i data-i="box"></i> JAVA EDITION</div>
 <h1>Minecraft</h1>
-<div class="current"><span id="current">Версия 26.4</span><em></em><span id="java">Java 25</span></div>
+<div class="current"><span id="current">Версия 26.4.1</span><em></em><span id="java">Java 25</span></div>
 <div class="actions"><button id="play" class="primary"><i data-i="play"></i>Играть</button>
 <button class="square" id="settings" title="Настройки запуска" aria-label="Настройки запуска"><i data-i="settings"></i></button></div>
 </div>
 <div id="progress" role="status" hidden></div>
 <div class="section-title"><h2>Версии игры</h2><div class="tabs" id="filters"><button id="all" class="active">Все</button><button id="favorites"><i data-i="star"></i>Избранное</button></div></div>
 <div id="versions"></div><div hidden id="empty">Нажми на звезду рядом с версией, чтобы добавить её сюда.</div>
+</section>
+<section id="skins" hidden>
+<div class="studio-head">
+<h2>Редактор скинов</h2>
+<div><input hidden type="file" id="openSkin" accept="image/png"><button id="uploadSkin" class="secondary"><i data-i="picture"></i>Загрузить PNG</button><button id="useSkin" class="primary">Надеть в STAR</button></div>
+</div>
+<div class="workspace">
+<div class="viewer">
+ <div class="viewbar">
+ <select aria-label="Часть тела" id="part"><option value="all">Всё тело</option><option value="0">Голова</option><option value="1">Туловище</option><option value="2">Правая рука</option><option value="3">Левая рука</option><option value="4">Правая нога</option><option value="5">Левая нога</option></select>
+ <button id="grid" aria-pressed="false" title="Пиксельная сетка" aria-label="Пиксельная сетка"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button>
+ <button id="backView" title="Развернуть на 180°">180°</button>
+ <button id="frontView" title="Вид спереди">Анфас</button>
+ </div>
+ <canvas id="model" aria-label="3D-модель скина"></canvas>
+ <div class="viewtip" id="paintingTip">Проведи по фону, чтобы повернуть модель</div>
+</div>
+<div class="toolpanel">
+ <div class="toolrow"><strong>Инструменты</strong><button id="backStep" title="Отменить" aria-label="Отменить"><i data-i="undo"></i></button><button id="nextStep" title="Повторить" aria-label="Повторить"><i data-i="undo"></i></button></div>
+ <div class="paintTools">
+ <button data-tool="draw">Кисть</button><button data-tool="fill">Заливка</button><button data-tool="pick">Пипетка</button><button data-tool="erase">Ластик</button><button data-tool="turn">Поворот</button>
+ </div>
+ <div class="toolrow tint"><label for="paintTint">Цвет</label><input id="hexColor" aria-label="Цвет в HEX" maxlength="7" spellcheck="false"><input type="color" id="paintTint" aria-label="Свой цвет" value="#ffba45"></div>
+ <div id="swatches"></div>
+ <div class="toolrow"><strong>Слой</strong><div class="tabs"><button id="baseLayer">Основа</button><button id="outerLayer">Детали</button></div></div>
+ <div class="toolrow"><strong>Руки</strong><div class="tabs"><button id="classicArms">Обычные</button><button id="slimArms">Тонкие</button></div></div>
+ <div class="skin-actions"><button class="secondary" id="newSkin">Новый</button><button class="secondary" id="restoreSkin">Мой скин</button><button class="secondary" id="exportSkin">Скачать PNG</button></div>
+ <p id="skinState" aria-live="polite"></p>
+</div>
+</div>
+<p class="skinHelp">Загрузи PNG 64×64 или 64×32. «Надеть в STAR» сохранит скин в профиле лаунчера. Для игры скачай PNG и выбери его в профиле Minecraft.</p>
 </section>
 <section id="layout" hidden>
 <div class="heading"><h2>Расположение кнопок</h2><p>Перетаскивай кнопки по экрану. Настройки сохраняются автоматически.</p></div>
@@ -47,7 +80,7 @@
 <div class="bottom"><p id="layoutInfo"></p><button class="primary" id="send"><i data-i="send"></i><span>Передать на телефон</span></button></div>
 </section>
 <section id="devices" hidden>
-<div class="heading"><h2>Устройства</h2><p>Один профиль STAR для ПК и телефона. Вместе с ним переносятся версия игры и раскладка.</p></div>
+<div class="heading"><h2>Устройства</h2><p>Один профиль STAR для ПК и телефона. Вместе с ним переносятся скин, версия игры и раскладка.</p></div>
 <div class="columns">
 <div class="panel">
 <span class="icon-tile"><i data-i="devices"></i></span>
@@ -73,7 +106,7 @@
 </div>
 </div>
 </section>
-<footer><button id="statusButton"><span class="led"></span><span id="engineStatus">Проверка запуска…</span><i data-i="right"></i></button><span>STAR LAUNCHER <b>1.0</b></span></footer>
+<footer><button id="statusButton"><span class="led"></span><span id="engineStatus">Проверка запуска…</span><i data-i="right"></i></button><span>STAR LAUNCHER <b>1.1</b></span></footer>
 </main>
 <dialog id="modal">
 <button id="close" class="square" aria-label="Закрыть"><i data-i="close"></i></button>

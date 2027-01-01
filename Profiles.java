@@ -11,7 +11,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 /** Same profile database on a standalone Android phone and on the Windows host. */
 final class Profiles {
-    static final List<String> VERSIONS=Arrays.asList("26.4","26.3","26.2","26.1","1.21.11","1.21.4","1.21.1","1.16.5");
+    static final List<String> VERSIONS=Arrays.asList("26.4.1","26.3","26.2","26.1","1.21.11","1.21.8","1.21.5","1.21.4","1.21.1","1.20.6","1.20.4","1.20.1","1.19.4","1.19.2","1.18.2","1.17.1","1.16.5","1.16.1","1.14.4","1.12.2");
     private static final SecureRandom rng=new SecureRandom();
     private static final int ROUNDS=600000;
     private final Path file;
@@ -41,6 +41,12 @@ final class Profiles {
     static void ensure(boolean ok,String msg){if(!ok) throw new IllegalArgumentException(msg);}
     static JSONObject error(String message)throws JSONException {return new JSONObject().put("error",message);}
 
+    static byte[] skinData(String text){
+        ensure(text.length()<=30000,"Слишком большой скин.");
+        byte[] png=Base64.getDecoder().decode(text);
+        ensure(png.length>32&&hex(Arrays.copyOf(png,24)).equals("89504e470d0a1a0a0000000d494844520000004000000040"),"Ожидается PNG 64×64.");
+        return png;
+    }
     static JSONObject settings(JSONObject src)throws Exception {
         String v=src.optString("version","");
         ensure(VERSIONS.contains(v),"Выбери версию из списка.");
@@ -55,6 +61,11 @@ final class Profiles {
                 ensure(coord>=0&&coord<=10000,"Кнопка вне экрана.");
                 pair.put(j,coord);
             }
+        }
+        if(src.has("skin")){
+            String image=src.getString("skin");
+            skinData(image);
+            out.put("skin",image).put("slim",src.optBoolean("slim",false));
         }
         int size=src.getInt("size");
         ensure(size>=9&&size<=18,"Недопустимый размер кнопки.");

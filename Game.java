@@ -62,9 +62,10 @@ final class Game {
         return dest;
     }
     static Path runtime(int major)throws Exception{
+        if(major==16)major=17; // Vanilla 1.17.1 runs on the Java 17 runtime bundled on Android as well.
         if(major==21)return Path.of(System.getProperty("java.home"),"bin","javaw.exe");
         Path own=Desktop.HOME.resolve("java"+major);
-        Path local=CACHE.resolve("runtime").resolve(major==25?"java-runtime-epsilon":"jre-legacy").resolve("windows-x64");
+        Path local=CACHE.resolve("runtime").resolve(major==25?"java-runtime-epsilon":major==17?"java-runtime-gamma":"jre-legacy").resolve("windows-x64");
         for(var dir:List.of(own,local)){
             Path found=findJava(dir,major);if(found!=null)return found;
         }
@@ -135,6 +136,10 @@ final class Game {
             else cmd.add(replace((String)arg,values));
         }
     }
+    static JSONArray gameArgs(JSONObject m){
+        if(m.has("arguments"))return m.getJSONObject("arguments").getJSONArray("game");
+        return new JSONArray(m.getString("minecraftArguments").split(" "));
+    }
     static JSONObject manifest(String version)throws Exception{
         var data=catalog().getJSONObject(Packs.version(version));
         Path file=get(BASE.resolve("versions/"+version+"/"+version+".json"),data,null);
@@ -201,8 +206,10 @@ final class Game {
         args.put("game_directory",dir.toString());args.put("assets_root",assets.toString());args.put("assets_index_name",key);
         args.put("path",xml.toString());
         List<String> cmd=new ArrayList<>(List.of(java.toString(),major==8?"-Xmx2G":"-Xmx4G",replace(log.getString("argument"),args)));
-        arguments(cmd,m.getJSONObject("arguments").getJSONArray("jvm"),args);
-        cmd.add(m.getString("mainClass"));arguments(cmd,m.getJSONObject("arguments").getJSONArray("game"),args);
+        if(m.has("arguments"))arguments(cmd,m.getJSONObject("arguments").getJSONArray("jvm"),args);
+        else Collections.addAll(cmd,"-Djava.library.path="+natives,"-cp",cp.toString());
+        cmd.add(m.getString("mainClass"));
+        arguments(cmd,gameArgs(m),args);
         game=new ProcessBuilder(cmd).directory(dir.toFile()).redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start();
         status="Minecraft "+v+" запущен";
         game.onExit().thenAccept(proc->{if(game==proc)status=proc.exitValue()==0?"Игра закрыта":"Игра закрылась с ошибкой. Открой папку logs.";});

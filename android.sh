@@ -19,5 +19,5 @@ apk="$(find ZalithLauncher/build/outputs/apk/debug -name '*.apk' -print -quit)"
 tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
 "$tools/apksigner" verify "$apk"
 "$tools/aapt" dump badging "$apk" | grep 'launchable-activity: name=.star.Phone'
-unzip -l "$apk" | grep -E 'assets/(app.js|runtimes/jre-25/version|index.html)'
+unzip -l "$apk" | grep -E 'assets/(app.js|studio.js|runtimes/jre-25/version|index.html)'
 cp "$apk" "$out/STAR-Android-arm64.apk"

@@ -16,7 +16,7 @@ Invoke-Step javac @('-encoding','UTF-8','-d',$classes,'-cp',"$lib/json.jar",'Pro
 Copy-Item 'releases.json' -Destination $classes
 Invoke-Step java @('-cp',"$classes;$lib/json.jar",'-ea','star.SelfTest',"$build/test")
 if($TestOnly){return}
-Copy-Item -LiteralPath 'index.html','sky.png','style.css','app.js','icon.png' -Destination $classes
+Copy-Item -LiteralPath 'index.html','sky.png','style.css','app.js','studio.js','icon.png' -Destination $classes
 Invoke-Step jar @('cf',"$lib/star.jar",'-C',$classes,'.')
 Invoke-Step "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" @('/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001','/out:STAR LAUNCHER.exe','/win32icon:icon.ico','/reference:System.IO.Compression.FileSystem.dll',"/resource:$lib/star.jar,star.jar","/resource:$lib/json.jar,json.jar",'Star.cs')
 Compress-Archive -LiteralPath 'STAR LAUNCHER.exe','README.md','LICENSE' -DestinationPath 'STAR-Windows.zip' -Force

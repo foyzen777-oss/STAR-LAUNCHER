@@ -22,6 +22,7 @@ public final class Phone extends Activity {
     private Profiles profiles;
     private SharedPreferences link;
     private ValueCallback<Uri[]> picker;
+    private byte[] exportSkin;
     private final ExecutorService queue=Executors.newSingleThreadExecutor();
     @Override public void onCreate(Bundle b){
         super.onCreate(b);
@@ -58,7 +59,7 @@ public final class Phone extends Activity {
                 if(url.startsWith(ROOT)){
                     String name=url.substring(ROOT.length());
                     String type=name.equals("index.html")?"text/html":name.equals("style.css")?"text/css":
-                        name.equals("app.js")?"text/javascript":name.equals("sky.png")||name.equals("icon.png")?"image/png":null;
+                        (name.equals("app.js")||name.equals("studio.js"))?"text/javascript":name.equals("sky.png")||name.equals("icon.png")?"image/png":null;
                     if(type!=null)try{return new WebResourceResponse(type,"UTF-8",getAssets().open(name));}catch(IOException ignored){}
                 }
                 return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));
@@ -68,6 +69,16 @@ public final class Phone extends Activity {
     }
     @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
         super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode==209){
+            byte[] skin=exportSkin;exportSkin=null;
+            Uri dest=resultCode==RESULT_OK&&data!=null?data.getData():null;
+            if(skin!=null&&dest!=null&&"content".equals(dest.getScheme()))queue.execute(()->{
+                try(OutputStream stream=getContentResolver().openOutputStream(dest)){
+                    stream.write(skin);stream.flush();
+                    runOnUiThread(()->Toast.makeText(this,"Скин сохранён",Toast.LENGTH_SHORT).show());
+                }catch(Exception e){runOnUiThread(()->Toast.makeText(this,"Не удалось записать PNG",Toast.LENGTH_LONG).show());}
+            });
+        }
         if(requestCode==208&&picker!=null){
             Uri u=resultCode==RESULT_OK&&data!=null?data.getData():null;
             picker.onReceiveValue(u!=null&&"content".equals(u.getScheme())?new Uri[]{u}:null);picker=null;
@@ -140,7 +151,7 @@ public final class Phone extends Activity {
             ByteArrayOutputStream buf=new ByteArrayOutputStream();
             try(InputStream in=c.getInputStream()){
                 byte[] b=new byte[2048];int n;
-                while((n=in.read(b))!=-1){if(buf.size()>32768)throw new IOException();buf.write(b,0,n);}
+                while((n=in.read(b))!=-1){if(buf.size()>65536)throw new IOException();buf.write(b,0,n);}
             }
             return new JSONObject(buf.toString("UTF-8"));
         }finally{c.disconnect();}
@@ -151,6 +162,13 @@ public final class Phone extends Activity {
             case "engine":startActivity(new Intent().setClassName(getPackageName(),"com.movtery.zalithlauncher.ui.activities.SplashActivity"));return info();
             case "play":sendFile(false,r.getJSONObject("prefs"));return info();
             case "controls":sendFile(true,r.getJSONObject("prefs"));return info();
+            case "png":
+                byte[] skin=Profiles.skinData(r.getString("skin"));
+                runOnUiThread(()->{
+                    exportSkin=skin;
+                    Intent target=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/png").putExtra(Intent.EXTRA_TITLE,"STAR-skin.png");
+                    try{startActivityForResult(target,209);}catch(ActivityNotFoundException e){Toast.makeText(this,"Нет приложения для сохранения файла",Toast.LENGTH_LONG).show();}
+                });return new JSONObject();
             case "pair":
                 String ip=r.getString("host");
                 String fp=pair(ip,r.getString("pin"));
@@ -162,7 +180,7 @@ public final class Phone extends Activity {
     }
     final class Bridge {
         @JavascriptInterface public void call(int id,String data){
-            if(data.length()>16384)return;
+            if(data.length()>65536)return;
             queue.execute(()->{
                 String response;
                 try{response=api(new JSONObject(data)).toString();}

@@ -12,7 +12,7 @@ star = src / 'java/star'
 star.mkdir(parents=True,exist_ok=True)
 for name in ['Profiles.java','Packs.java','Phone.java','Exports.java']:
     shutil.copyfile(root/name,star/name)
-for name in ['icon.png','sky.png','index.html','style.css','app.js']:
+for name in ['icon.png','sky.png','index.html','style.css','app.js','studio.js']:
     shutil.copyfile(root/name,src/'assets'/name)
 icons = src/'res/drawable-nodpi'
 icons.mkdir(exist_ok=True)
@@ -43,9 +43,10 @@ tree.write(manifest,encoding='utf-8',xml_declaration=True)
 config=engine/'gradle.properties'
 text=config.read_text(encoding='utf-8')
 for key,value in dict(launcher_name='StarLauncher',launcher_short_name='STAR',launcher_app_name='STAR LAUNCHER',
-        launcher_version_name='1.0.0-star',url_home='https://github.com/foyzen777-oss/STAR-LAUNCHER').items():
+        launcher_version_name='1.1.0-star',url_home='https://github.com/foyzen777-oss/STAR-LAUNCHER').items():
     text,count=re.subn('^'+key+'=.*$',key+'='+value,text,flags=re.MULTILINE)
     assert count==1,key
+text=re.sub(r'^launcher_version_code=.*$','launcher_version_code=200054',text,flags=re.MULTILINE)
 config.write_text(text,encoding='utf-8')
 gradle=engine/'build.gradle.kts'
 text=gradle.read_text(encoding='utf-8')

@@ -175,3 +175,51 @@ body.custom #board{background:linear-gradient(#1115,#1119),var(--image) center/c
 @media(max-width:610px){.top-tools{gap:4px}#nickname{max-width:9ch}.custom .hero:before{background-position:center}body:not([data-color=sky]):not(.custom) .hero:before{background-position:84% center}}
 
 #progress{padding:14px 18px;margin-top:14px;background:var(--card);border-radius:14px;color:var(--gold);overflow-wrap:anywhere}#msCode{margin-top:16px;text-align:center}#client{font-size:13px}#msBox p{font-size:13px}
+
+/* Skin studio */
+.studio-head,.studio-head>div,.toolrow,.viewbar,.skin-actions{display:flex;align-items:center;gap:12px}
+.studio-head{margin:24px 0 18px;justify-content:space-between}
+.studio-head .primary,.studio-head .secondary{min-height:44px;font-size:14px;padding:0 18px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(345px,1fr);gap:18px}
+.viewer,.toolpanel{border:1px solid var(--line);border-radius:20px;min-width:0;background:var(--card)}
+.viewer{display:flex;flex-direction:column;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 46%,#394569 0%,#20263d 54%,#121626 100%);color:#e8ebfd}
+.viewer:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#ffffff1e 1px,transparent 1.4px) center/21px 21px;z-index:-1}
+body[data-color=orange] .viewer{background:radial-gradient(ellipse,#61402b,#1a1412)}
+body[data-color=white] .viewer{background:radial-gradient(ellipse,#eee,#babac2);color:#15151a}
+.viewbar{margin:16px 16px 0;gap:7px}
+.viewbar button,.viewbar select,.toolrow>button{padding:0 11px;min-height:37px;border:1px solid #ffffff1a;border-radius:10px;font-size:13px;font-weight:600;background:#1014278c;color:white}
+body[data-color=white] .viewbar button,body[data-color=white] .toolrow>button{background:white;color:#111;border-color:#ddd}
+.viewbar #part{width:auto;max-width:49%;margin-right:auto;min-width:0;flex-shrink:1}
+.viewbar option{background:var(--card);color:var(--ink)}
+#model{display:block;width:100%;height:clamp(380px,52vh,610px);flex:1 1 auto;touch-action:none;user-select:none;min-height:320px}
+.viewtip{font-size:13px;text-align:center;padding:6px 10px 18px;opacity:.85}
+.toolpanel{padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:16px}
+.toolrow{gap:7px}
+.toolrow strong,.toolrow label{margin:0 auto 0 0;font-weight:600;color:var(--ink);font-size:15px}
+.toolrow label{cursor:pointer}
+.toolrow .tabs button{padding:0 12px}
+#nextStep{transform:scaleX(-1)}
+.toolrow>button{padding:0;width:36px;min-height:34px}
+.paintTools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.paintTools button{border:1px solid var(--line);background:var(--base);flex-direction:column;font-size:11px;gap:6px;min-height:65px;border-radius:11px;color:var(--mute)}
+.paintTools button svg{width:22px;height:22px}
+.paintTools button[aria-pressed=true],.viewbar #grid[aria-pressed=true]{color:var(--base);background:var(--gold);border-color:var(--gold)}
+.tint #paintTint{width:43px;min-height:34px;height:34px;padding:1px 3px;border-radius:8px;cursor:pointer}
+#paintTint::-webkit-color-swatch{border:0;border-radius:4px}
+.tint #hexColor{width:94px;min-height:34px;height:34px;font:600 14px monospace;text-align:center;padding:4px}
+#swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+#swatches button{border-radius:8px;min-height:27px;height:clamp(26px,3.8vh,38px);box-shadow:inset 0 0 0 1px #9993}
+#swatches button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.skin-actions{gap:7px;margin-top:auto}
+.skin-actions .secondary{min-height:41px;font-size:13px;flex:auto;padding:0 7px;border-radius:10px}
+#skinState,.skinHelp{color:var(--mute);font-size:13px;line-height:1.45}
+#skinState{margin:0;min-height:2.9em}
+.skinHelp{margin:16px 0}
+#profile{max-width:19vw}
+body:not([data-color=sky]) .toolpanel input{background:var(--base);border-color:var(--line)}
+body[data-color=orange] .viewbar select{background:#12100e}
+@media(min-width:791px) and (max-width:1030px){nav{gap:14px}nav button{font-size:13px;gap:5px}nav button i{width:16px}.top-tools{gap:4px}#profile{padding:6px;gap:5px;max-width:16vw}.brand svg{width:35px}.brand{font-size:21px}.brand small{font-size:8px;letter-spacing:1.8px}.viewbar{margin:10px 10px 0;gap:4px}.viewbar button,.viewbar select{padding:0 8px}}
+@media(max-width:790px){#profile{max-width:41vw}.workspace{grid-template-columns:1fr;gap:12px}.studio-head{margin:16px 0 12px}.toolpanel{gap:12px}.studio-head .primary,.studio-head .secondary{font-size:13px;min-height:40px;padding:0 12px}.viewbar{margin:10px 10px 0;gap:6px}.viewbar button,.viewbar select{min-height:34px;font-size:12px;padding:0 8px}.viewtip{font-size:12px;padding:3px 4px 11px}#model{height:clamp(235px,36svh,380px);min-height:220px}.paintTools button{min-height:53px}.skin-actions .secondary{font-size:12px}#skinState{min-height:0}#swatches button{min-height:27px}nav button{font-size:11px}}
+@media(max-width:580px){.studio-head h2{display:none}.studio-head>div{width:100%;gap:8px}.studio-head .primary,.studio-head .secondary{flex:1;padding:0 5px}.studio-head i{width:17px}.viewbar #part{width:125px}.viewer,.toolpanel{border-radius:15px}.toolpanel{padding:12px;gap:10px}.toolrow .tabs button{padding:0 10px}.toolrow strong,.toolrow label{font-size:14px}.paintTools button{font-size:10px}.toolrow>button{min-height:30px}.viewbar button,.viewbar select{font-size:11px;padding:0 6px}#swatches{gap:6px}.skin-actions{gap:4px}}
+@media(max-width:370px){.studio-head .primary,.studio-head .secondary{font-size:12px}.paintTools button{font-size:9px}.skin-actions .secondary{font-size:11px}.viewbar #part{width:104px}nav button{font-size:10px}#profile{max-width:38vw}}
+@media(max-height:520px) and (orientation:landscape) and (max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) minmax(310px,.95fr)}.viewer{max-height:85vh;position:sticky;top:3px}.viewbar #part{width:99px}.viewbar button{font-size:10px;padding:0 5px}#model{min-height:130px}.toolpanel{gap:9px;padding:10px}}

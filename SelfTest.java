@@ -10,7 +10,7 @@ public final class SelfTest {
         var db=new Profiles(root);
         JSONArray positions=new JSONArray();
         for(int i=0;i<13;i++)positions.put(new JSONArray().put(i*10).put(50));
-        var prefs=new JSONObject().put("version","26.4").put("buttons",positions).put("size",12);
+        var prefs=new JSONObject().put("version","26.4.1").put("buttons",positions).put("size",12);
         String password=Profiles.random(16);
         JSONObject request=new JSONObject().put("name","TestStar").put("password",password).put("prefs",prefs);
         var pc=db.call(request.put("action","register"),"pc",true);
@@ -20,8 +20,16 @@ public final class SelfTest {
         assert !Files.readString(root.resolve("profiles.json")).contains(password);
         request.remove("password");
         prefs.put("version","1.16.5");
+        var image=new java.awt.image.BufferedImage(64,64,java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        image.setRGB(8,8,0xffaa0088);
+        var output=new ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(image,"png",output);
+        prefs.put("skin",java.util.Base64.getEncoder().encodeToString(output.toByteArray())).put("slim",true);
         var saved=db.call(request.put("action","save").put("token",pc.getString("token")).put("revision",1),"pc",true);
         assert saved.getInt("revision")==2;
+        assert saved.getJSONObject("prefs").getBoolean("slim");
+        assert saved.getJSONObject("prefs").getString("skin").equals(prefs.getString("skin"));
+        assert Profiles.VERSIONS.size()==20;
         assert db.call(request.put("token",mob.getString("token")),"phone",false).getBoolean("conflict");
         db=new Profiles(root);
         assert db.call(request.put("action","load"),"phone",false).getJSONObject("prefs").getString("version").equals("1.16.5");
@@ -31,7 +39,7 @@ public final class SelfTest {
         if(Boolean.getBoolean("star.liveMetadata")){
             for(String v:Profiles.VERSIONS){
                 var manifest=Game.manifest(v);
-                assert manifest.getJSONObject("javaVersion").getInt("majorVersion")==(v.startsWith("26")?25:v.equals("1.16.5")?8:21);
+                assert manifest.getJSONObject("javaVersion").getInt("majorVersion")==Game.catalog().getJSONObject(v).getInt("major");
                 assert manifest.getString("mainClass").equals("net.minecraft.client.main.Main");
                 System.out.println("Verified Mojang metadata for "+v);
             }
@@ -45,6 +53,6 @@ public final class SelfTest {
             }
         }
         assert Packs.controls(prefs).getJSONArray("layers").getJSONObject(0).getJSONArray("normalButtons").length()==13;
-        System.out.println("OK: 2 sessions, settings, 8 manifests, 8 Android packs, 13 controls");
+        System.out.println("OK: 2 sessions, settings, 20 manifests, 20 Android packs, 13 controls");
     }
 }
